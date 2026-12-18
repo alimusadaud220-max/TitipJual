@@ -1,0 +1,1809 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TitipJual — Marketplace Barang Bekas Layak Pakai Mahasiswa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.18s ease-out forwards;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER / NAVIGASI ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <!-- Brand -->
+                <button type="button" data-action="switch-tab" data-tab="katalog" class="flex items-center gap-2.5 text-left group shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md shadow-emerald-600/20 group-hover:scale-105 transition">
+                        <i class="fa-solid fa-bag-shopping text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-lg font-extrabold tracking-tight text-slate-900">Titip<span class="text-emerald-600">Jual</span></span>
+                        <p class="text-[10px] font-medium text-slate-500 -mt-0.5 hidden sm:block">Antarmahasiswa • Status Real-Time</p>
+                    </div>
+                </button>
+
+                <!-- Search Bar Desktop -->
+                <div class="hidden md:flex flex-1 max-w-md relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input
+                        id="searchInputDesktop"
+                        type="text"
+                        placeholder="Cari buku kuliah, kalkulator, kipas kos..."
+                        class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-100 border border-transparent focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm outline-none transition"
+                    >
+                </div>
+
+                <!-- Navigasi Tab -->
+                <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+                    <button type="button" data-tab="katalog" class="nav-tab px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-emerald-600 text-white shadow-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-store"></i> Katalog
+                    </button>
+                    <button type="button" data-tab="iklan" class="nav-tab px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 hover:bg-slate-100 flex items-center gap-1.5">
+                        <i class="fa-solid fa-bullhorn"></i>
+                        <span class="hidden sm:inline">Kelola Iklan Saya</span>
+                        <span class="sm:hidden">Iklan</span>
+                        <span id="myAdsBadge" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-emerald-100 text-emerald-700">0</span>
+                    </button>
+                    <button type="button" data-tab="riwayat" class="nav-tab px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 hover:bg-slate-100 flex items-center gap-1.5">
+                        <i class="fa-solid fa-star text-amber-500"></i>
+                        <span class="hidden lg:inline">Riwayat Belanja / Ulasan</span>
+                        <span class="lg:hidden">Ulasan</span>
+                        <span id="ordersBadge" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-800">0</span>
+                    </button>
+                    <button type="button" data-tab="bmc" class="nav-tab px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 hover:bg-slate-100 flex items-center gap-1.5">
+                        <i class="fa-solid fa-diagram-project text-emerald-600"></i>
+                        <span class="hidden sm:inline">Ringkasan BMC</span>
+                        <span class="sm:hidden">BMC</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Search Bar Mobile -->
+            <div class="md:hidden pb-3">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input
+                        id="searchInputMobile"
+                        type="text"
+                        placeholder="Cari buku, alat tulis, charger, kos..."
+                        class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-100 border border-slate-200 focus:bg-white focus:border-emerald-500 text-sm outline-none"
+                    >
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== KONTEN UTAMA ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- HERO RINGKAS BMC -->
+        <section id="heroBanner" class="bg-gradient-to-r from-emerald-600 via-emerald-600 to-teal-700 rounded-2xl p-5 sm:p-7 text-white shadow-lg shadow-emerald-900/10">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+                <div class="space-y-2 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-emerald-50 text-xs font-semibold">
+                        <i class="fa-solid fa-shield-halved text-amber-300"></i>
+                        Terverifikasi Mahasiswa • COD Area Kampus &amp; Rekber Aman
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                        Jual-Beli Barang Layak Pakai Antarmahasiswa
+                    </h1>
+                    <p class="text-sm text-emerald-50/90 leading-relaxed">
+                        Status <strong>Tersedia / Terjual</strong> real-time, transparansi kondisi barang, negosiasi langsung, serta <strong>Rating &amp; Ulasan pembeli</strong> terverifikasi.
+                    </p>
+                    <div class="pt-1 flex flex-wrap gap-2">
+                        <button type="button" id="openSellModalBtn" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-sm transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-plus"></i> Jual Barang Sekarang
+                        </button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+                    <div class="bg-white/15 backdrop-blur rounded-xl p-3 text-center">
+                        <div id="statAvailable" class="text-xl sm:text-2xl font-extrabold">0</div>
+                        <div class="text-[11px] text-emerald-100">Tersedia</div>
+                    </div>
+                    <div class="bg-white/15 backdrop-blur rounded-xl p-3 text-center">
+                        <div id="statSold" class="text-xl sm:text-2xl font-extrabold">0</div>
+                        <div class="text-[11px] text-emerald-100">Terjual</div>
+                    </div>
+                    <div class="bg-white/15 backdrop-blur rounded-xl p-3 text-center">
+                        <div id="statReviews" class="text-xl sm:text-2xl font-extrabold text-amber-300">0</div>
+                        <div class="text-[11px] text-emerald-100">Ulasan Pembeli</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 1: KATALOG ==================== -->
+        <section id="tab-katalog" class="tab-content space-y-5">
+            <!-- Filter Bar -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0" id="categoryPills">
+                        <button type="button" data-cat="Semua" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white whitespace-nowrap transition">Semua</button>
+                        <button type="button" data-cat="Buku Kuliah" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">Buku Kuliah</button>
+                        <button type="button" data-cat="Alat Tulis" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">Alat Tulis</button>
+                        <button type="button" data-cat="Charger & Aksesori Elektronik" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">Charger &amp; Elektronik</button>
+                        <button type="button" data-cat="Kos-kosan & Perlengkapan Kamar" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">Kos-kosan &amp; Kamar</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="filterCondition" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 bg-slate-50 outline-none focus:border-emerald-500">
+                            <option value="Semua">Semua Kondisi</option>
+                            <option value="Seperti Baru">Seperti Baru</option>
+                            <option value="Layak Pakai Baik">Layak Pakai Baik</option>
+                            <option value="Ada Minus">Ada Minus</option>
+                        </select>
+                        <select id="filterStatus" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 bg-slate-50 outline-none focus:border-emerald-500">
+                            <option value="Semua">Semua Status</option>
+                            <option value="Tersedia">Tersedia</option>
+                            <option value="Terjual">Terjual</option>
+                        </select>
+                        <select id="sortCatalog" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 bg-slate-50 outline-none focus:border-emerald-500">
+                            <option value="featured">Urutan: Sorotan &amp; Terbaru</option>
+                            <option value="price-asc">Harga: Terendah ke Tertinggi</option>
+                            <option value="price-desc">Harga: Tertinggi ke Terendah</option>
+                            <option value="rating-desc">Rating Penjual Tertinggi</option>
+                        </select>
+                    </div>
+
+                    <div id="catalogSummary" class="text-xs text-slate-500 font-medium"></div>
+                </div>
+            </div>
+
+            <!-- Grid Katalog -->
+            <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+        </section>
+
+        <!-- ==================== TAB 2: KELOLA IKLAN SAYA ==================== -->
+        <section id="tab-iklan" class="tab-content hidden space-y-5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-extrabold text-slate-900">Kelola Iklan Saya</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Ubah status <strong>Tersedia ↔ Terjual</strong> secara real-time, pasang iklan baru, atau bersihkan iklan yang sudah terjual.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="openSellModalBtnAlt" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-circle-plus"></i> Pasang Iklan
+                    </button>
+                    <button type="button" id="bulkDeleteSoldBtn" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm flex items-center gap-2 transition">
+                        <i class="fa-solid fa-trash-can"></i>
+                        Hapus Terjual
+                        <span id="soldCountBadge" class="px-2 py-0.5 rounded-full bg-white/20 text-white text-[11px]">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="myAdsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+            <!-- Log Aktivitas Penghapusan -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+                <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-clock-rotate-left text-emerald-600"></i> Log Aktivitas Iklan
+                </h3>
+                <div id="activityLogList" class="space-y-1.5 text-xs text-slate-600"></div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: RIWAYAT BELANJA / ULASAN PEMBELI ==================== -->
+        <section id="tab-riwayat" class="tab-content hidden space-y-5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-star text-amber-400"></i> Riwayat Belanja &amp; Ulasan Pembeli
+                </h2>
+                <p class="text-xs text-slate-500 mt-1">
+                    Berikan rating 1–5 dan ulasan setelah transaksi selesai. Snapshot barang tetap tersimpan meski iklan terjual sudah dihapus dari katalog.
+                </p>
+            </div>
+            <div id="ordersList" class="space-y-4"></div>
+        </section>
+
+        <!-- ==================== TAB 4: RINGKASAN BMC ==================== -->
+        <section id="tab-bmc" class="tab-content hidden space-y-5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-diagram-project text-emerald-600"></i> Ringkasan Business Model Canvas (BMC) TitipJual
+                </h2>
+                <p class="text-xs text-slate-500 mt-1">
+                    Kerangka 9 elemen BMC yang dikelompokkan ke dalam 3 pilar utama: Value Proposition, Value Turnover, dan Value Generation.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">1. Value Proposition</span>
+                    <h3 class="text-sm font-extrabold text-slate-900">Proposisi Nilai</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Barang bekas layak pakai antarmahasiswa dengan harga hemat, transparansi kondisi (Seperti Baru, Layak Pakai Baik, Ada Minus), dan pembaruan status <strong>Tersedia / Terjual</strong> real-time.
+                    </p>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">2. Value Turnover</span>
+                    <h3 class="text-sm font-extrabold text-slate-900">Segmen, Kanal &amp; Pendapatan</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Mahasiswa penjual &amp; pembeli (peran ganda), kanal web &amp; komunitas kampus, verifikasi akun + ulasan pembeli, serta pendapatan dari komisi, biaya admin transparan, dan <strong>Featured Listing</strong>.
+                    </p>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800">3. Value Generation</span>
+                    <h3 class="text-sm font-extrabold text-slate-900">Aktivitas, Sumber Daya &amp; Biaya</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Moderasi katalog, rekber/konfirmasi transaksi, kemitraan BEM/komunitas kos, infrastruktur cloud, serta pengelolaan biaya tetap &amp; variabel.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white border-t border-slate-200 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div>
+                <span class="font-bold text-slate-800">TitipJual</span> — Model Bisnis Mahasiswa (Buku Kuliah, Alat Tulis, Charger &amp; Elektronik, Kos-kosan).
+            </div>
+            <button type="button" id="resetDemoBtn" class="px-3.5 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-100 transition flex items-center gap-1.5">
+                <i class="fa-solid fa-rotate-left"></i> Reset Data Demo
+            </button>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL JUAL BARANG ==================== -->
+    <div id="sellModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl animate-fade-in">
+            <div class="sticky top-0 bg-white border-b border-slate-100 px-5 py-4 flex items-center justify-between z-10">
+                <div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Pasang Iklan Barang Mahasiswa</h2>
+                    <p class="text-xs text-slate-500">Isi detail barang dengan transparan agar cepat laku di lingkungan kampus.</p>
+                </div>
+                <button type="button" data-close-modal="sellModal" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="sellForm" class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Barang *</label>
+                    <input id="sellTitle" type="text" required placeholder="Contoh: Buku Kalkulus Purcell Edisi 9" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-500">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Kategori BMC *</label>
+                        <select id="sellCategory" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-500 bg-white">
+                            <option value="Buku Kuliah">Buku Kuliah</option>
+                            <option value="Alat Tulis">Alat Tulis</option>
+                            <option value="Charger & Aksesori Elektronik">Charger &amp; Aksesori Elektronik</option>
+                            <option value="Kos-kosan & Perlengkapan Kamar">Kos-kosan &amp; Perlengkapan Kamar</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Kondisi Barang *</label>
+                        <select id="sellCondition" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-500 bg-white">
+                            <option value="Seperti Baru">Seperti Baru</option>
+                            <option value="Layak Pakai Baik">Layak Pakai Baik</option>
+                            <option value="Ada Minus">Ada Minus</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Harga (Rp) *</label>
+                        <input id="sellPrice" type="number" min="1000" step="500" required placeholder="65000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Titik COD / Kampus *</label>
+                        <input id="sellCampus" type="text" required placeholder="Contoh: Perpustakaan Pusat / Kos Ketintang" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Deskripsi &amp; Catatan Minus (jika ada) *</label>
+                    <textarea id="sellDesc" rows="3" required placeholder="Jelaskan kelengkapan, pemakaian, atau minus fisik secara jujur..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-500"></textarea>
+                </div>
+
+                <!-- Upload Multi-Foto Produk -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="block text-xs font-bold text-slate-700">Foto Produk (Opsional, maks. 4 foto)</label>
+                        <span id="sellPhotoCount" class="text-[11px] font-semibold text-slate-500">0 / 4 foto</span>
+                    </div>
+
+                    <div id="sellDropZone" data-photo-mode="sell" class="border-2 border-dashed border-slate-300 hover:border-emerald-500 bg-slate-50/70 rounded-xl p-4 text-center transition cursor-pointer">
+                        <input id="sellPhotoInput" type="file" accept="image/jpeg,image/png,image/webp" multiple class="hidden">
+                        <div class="w-10 h-10 mx-auto rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-2">
+                            <i class="fa-solid fa-cloud-arrow-up text-lg"></i>
+                        </div>
+                        <p class="text-xs font-bold text-slate-800">Klik untuk pilih foto atau seret &amp; lepas ke sini</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5">JPG, PNG, WebP • Otomatis dikompresi maks. 800px</p>
+                    </div>
+
+                    <div id="sellPhotoPreview" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+                </div>
+
+                <!-- Opsi Featured Listing / Sorotan -->
+                <label class="flex items-start gap-3 p-4 rounded-xl border-2 border-amber-300 bg-amber-50/70 cursor-pointer">
+                    <input id="sellFeatured" type="checkbox" class="mt-1 w-4 h-4 accent-amber-500 rounded">
+                    <div class="text-xs">
+                        <div class="font-bold text-amber-950 flex items-center gap-1.5">
+                            <i class="fa-solid fa-crown text-amber-500"></i>
+                            Aktifkan Sorotan / Featured Listing (+Rp 5.000)
+                        </div>
+                        <p class="text-amber-800 mt-0.5">Barang berstatus Tersedia akan tampil di posisi teratas katalog &amp; kategori kampus.</p>
+                    </div>
+                </label>
+
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" data-close-modal="sellModal" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">Batal</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
+                        <i class="fa-solid fa-paper-plane mr-1.5"></i> Publikasikan Iklan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL DETAIL, NEGOSIASI, REKBER & ULASAN ==================== -->
+    <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl animate-fade-in">
+            <div class="sticky top-0 bg-white border-b border-slate-100 px-5 py-4 flex items-center justify-between z-10">
+                <h3 id="detailTitle" class="text-base sm:text-lg font-extrabold text-slate-900 truncate pr-4">Detail Barang</h3>
+                <button type="button" data-close-modal="detailModal" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500 shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-5 space-y-5">
+                <!-- Sub-tab Detail -->
+                <div class="flex gap-2 border-b border-slate-100 pb-3">
+                    <button type="button" id="subtabInfoBtn" data-subtab="info" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white">Detail / COD &amp; Rekber</button>
+                    <button type="button" id="subtabChatBtn" data-subtab="chat" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Chat &amp; Negosiasi</button>
+                    <button type="button" id="subtabReviewsBtn" data-subtab="reviews" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Ulasan Pembeli</button>
+                </div>
+
+                <!-- Subtab 1: Info & Rekber -->
+                <div id="detailSubtabInfo" class="space-y-4"></div>
+
+                <!-- Subtab 2: Chat Negosiasi -->
+                <div id="detailSubtabChat" class="hidden space-y-3">
+                    <div id="chatMessages" class="h-56 overflow-y-auto p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs"></div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" data-quick-offer="0.9" class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-semibold hover:bg-emerald-100">Tawar -10%</button>
+                        <button type="button" data-quick-offer="0.85" class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-semibold hover:bg-emerald-100">Tawar -15%</button>
+                        <button type="button" data-quick-cod="1" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold hover:bg-slate-200">Tanya COD Kampus</button>
+                    </div>
+                    <form id="chatForm" class="flex gap-2">
+                        <input id="chatInput" type="text" required placeholder="Tawar harga atau tanya titik COD..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-xs outline-none focus:border-emerald-500">
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Kirim</button>
+                    </form>
+                </div>
+
+                <!-- Subtab 3: Ulasan Pembeli -->
+                <div id="detailSubtabReviews" class="hidden space-y-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL EDIT IKLAN & FOTO ==================== -->
+    <div id="editAdModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto shadow-2xl animate-fade-in">
+            <div class="sticky top-0 bg-white border-b border-slate-100 px-5 py-4 flex items-center justify-between z-10">
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Edit Iklan &amp; Foto Produk</h3>
+                <button type="button" data-close-modal="editAdModal" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="editAdForm" class="p-5 space-y-4">
+                <input id="editAdId" type="hidden">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Barang *</label>
+                    <input id="editAdTitle" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-500">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Kategori BMC *</label>
+                        <select id="editAdCategory" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-500 bg-white">
+                            <option value="Buku Kuliah">Buku Kuliah</option>
+                            <option value="Alat Tulis">Alat Tulis</option>
+                            <option value="Charger & Aksesori Elektronik">Charger &amp; Aksesori Elektronik</option>
+                            <option value="Kos-kosan & Perlengkapan Kamar">Kos-kosan &amp; Perlengkapan Kamar</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Kondisi Barang *</label>
+                        <select id="editAdCondition" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-500 bg-white">
+                            <option value="Seperti Baru">Seperti Baru</option>
+                            <option value="Layak Pakai Baik">Layak Pakai Baik</option>
+                            <option value="Ada Minus">Ada Minus</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Harga (Rp) *</label>
+                        <input id="editAdPrice" type="number" min="1000" step="500" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Titik COD / Kampus *</label>
+                        <input id="editAdCampus" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Deskripsi *</label>
+                    <textarea id="editAdDesc" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-500"></textarea>
+                </div>
+
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="block text-xs font-bold text-slate-700">Foto Produk (maks. 4 foto)</label>
+                        <span id="editPhotoCount" class="text-[11px] font-semibold text-slate-500">0 / 4 foto</span>
+                    </div>
+                    <div id="editDropZone" data-photo-mode="edit" class="border-2 border-dashed border-slate-300 hover:border-emerald-500 bg-slate-50/70 rounded-xl p-3.5 text-center transition cursor-pointer">
+                        <input id="editPhotoInput" type="file" accept="image/jpeg,image/png,image/webp" multiple class="hidden">
+                        <p class="text-xs font-bold text-slate-800"><i class="fa-solid fa-plus mr-1 text-emerald-600"></i> Tambah / Ganti Foto</p>
+                        <p class="text-[11px] text-slate-500">Klik tombol Cover pada foto untuk memilih cover • Maks. 800px</p>
+                    </div>
+                    <div id="editPhotoPreview" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+                </div>
+
+                <label class="flex items-center gap-2.5 p-3 rounded-xl border border-amber-300 bg-amber-50/70 cursor-pointer text-xs">
+                    <input id="editAdFeatured" type="checkbox" class="w-4 h-4 accent-amber-500 rounded">
+                    <span class="font-bold text-amber-950"><i class="fa-solid fa-crown text-amber-500 mr-1"></i> Sorotan / Featured Listing</span>
+                </label>
+
+                <div class="flex gap-2.5 pt-2">
+                    <button type="button" data-close-modal="editAdModal" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-50">Batal</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== LIGHTBOX FOTO PRODUK ==================== -->
+    <div id="lightboxModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-sm">
+        <div class="relative max-w-4xl w-full flex flex-col items-center gap-3 animate-fade-in">
+            <button type="button" data-close-modal="lightboxModal" class="self-end w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="lightboxImage" src="" alt="Preview Foto Produk" class="max-h-[78vh] w-auto max-w-full rounded-2xl shadow-2xl object-contain bg-slate-900">
+            <p id="lightboxCaption" class="text-xs text-slate-300 font-medium"></p>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL KONFIRMASI HAPUS BARANG TERJUAL ==================== -->
+    <div id="confirmDeleteSoldModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl w-full max-w-md p-5 space-y-4 shadow-2xl animate-fade-in">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 text-lg">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div>
+                    <h3 id="deleteSoldModalTitle" class="text-base font-bold text-slate-900">Hapus Barang Terjual?</h3>
+                    <p id="deleteSoldModalDesc" class="text-xs text-slate-600 mt-1 leading-relaxed"></p>
+                </div>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-[11px] text-emerald-900 flex items-start gap-2">
+                <i class="fa-solid fa-shield-check text-emerald-600 mt-0.5"></i>
+                <span>Barang berstatus <strong>Tersedia</strong> tidak akan tersentuh. Snapshot transaksi dan ulasan pembeli tetap aman di <strong>Riwayat Belanja / Ulasan</strong>.</span>
+            </div>
+            <div class="flex gap-2.5 pt-1">
+                <button type="button" data-close-modal="confirmDeleteSoldModal" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50 transition">
+                    Batal
+                </button>
+                <button type="button" id="confirmDeleteSoldBtn" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-sm transition">
+                    Ya, Hapus Terjual
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL RATING & ULASAN PEMBELI ==================== -->
+    <div id="reviewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl w-full max-w-md p-5 space-y-4 shadow-2xl animate-fade-in">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-star text-amber-400"></i> Rating &amp; Ulasan Pembeli
+                </h3>
+                <button type="button" data-close-modal="reviewModal" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p id="reviewItemName" class="text-xs text-slate-600"></p>
+            <div class="flex items-center gap-2 text-2xl" id="modalStarSelector">
+                <button type="button" data-star="1" class="text-amber-400"><i class="fa-solid fa-star"></i></button>
+                <button type="button" data-star="2" class="text-amber-400"><i class="fa-solid fa-star"></i></button>
+                <button type="button" data-star="3" class="text-amber-400"><i class="fa-solid fa-star"></i></button>
+                <button type="button" data-star="4" class="text-amber-400"><i class="fa-solid fa-star"></i></button>
+                <button type="button" data-star="5" class="text-amber-400"><i class="fa-solid fa-star"></i></button>
+            </div>
+            <textarea id="reviewComment" rows="3" placeholder="Tulis pengalaman Anda bertransaksi dengan penjual..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs outline-none focus:border-emerald-500"></textarea>
+            <div class="flex gap-2.5">
+                <button type="button" data-close-modal="reviewModal" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50">Batal</button>
+                <button type="button" id="submitReviewBtn" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm">Simpan Ulasan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-[70] px-4 py-3 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-xl flex items-center gap-2.5 animate-fade-in">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <script>
+        'use strict';
+
+        // Konstanta penyimpanan localStorage
+        const STORAGE_PRODUCTS = 'titipjual_products_v2';
+        const STORAGE_ORDERS = 'titipjual_orders_v2';
+        const STORAGE_REVIEWS = 'titipjual_reviews_v2';
+        const STORAGE_CHATS = 'titipjual_chats_v2';
+        const STORAGE_LOGS = 'titipjual_logs_v2';
+
+        // Gaya visual per kategori BMC
+        const CATEGORY_STYLE = {
+            'Buku Kuliah': { icon: 'fa-book-open', bgGrad: 'from-emerald-500 to-teal-600' },
+            'Alat Tulis': { icon: 'fa-pen-ruler', bgGrad: 'from-teal-500 to-cyan-600' },
+            'Charger & Aksesori Elektronik': { icon: 'fa-plug-circle-bolt', bgGrad: 'from-emerald-600 to-green-700' },
+            'Kos-kosan & Perlengkapan Kamar': { icon: 'fa-house-chimney', bgGrad: 'from-lime-600 to-emerald-700' }
+        };
+
+        const MAX_PHOTOS = 4;
+        const MAX_PHOTO_DIM = 800;
+        const PHOTO_QUALITY = 0.75;
+
+        // 7 barang Tersedia (lintas 4 kategori BMC, termasuk milik 'Anda') + 1 Terjual milik 'Anda'
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 'p-1',
+                title: 'Buku Kalkulus Purcell Edisi 9',
+                category: 'Buku Kuliah',
+                condition: 'Layak Pakai Baik',
+                price: 65000,
+                status: 'Tersedia',
+                featured: true,
+                seller: 'Raka Pratama (Teknik)',
+                campus: 'Perpustakaan Pusat',
+                description: 'Halaman lengkap, ada sedikit stabilo di bab integral, sampul plastik rapi.',
+                photos: [],
+                coverIndex: 0,
+                isMine: false
+            },
+            {
+                id: 'p-2',
+                title: 'Kalkulator Ilmiah Casio FX-991EX',
+                category: 'Alat Tulis',
+                condition: 'Seperti Baru',
+                price: 175000,
+                status: 'Tersedia',
+                featured: true,
+                seller: 'Nadia Kusuma (MIPA)',
+                campus: 'Gedung Kuliah Bersama',
+                description: 'Jarang dipakai setelah lulus mata kuliah metode numerik. Termasuk tutup keras.',
+                photos: [],
+                coverIndex: 0,
+                isMine: false
+            },
+            {
+                id: 'p-3',
+                title: 'Charger Laptop USB-C 65W + Kabel',
+                category: 'Charger & Aksesori Elektronik',
+                condition: 'Layak Pakai Baik',
+                price: 120000,
+                status: 'Tersedia',
+                featured: false,
+                seller: 'Dimas Aditya (Informatika)',
+                campus: 'Kantin Teknik',
+                description: 'Output stabil, tidak panas berlebih. Cocok untuk laptop USB-C PD.',
+                photos: [],
+                coverIndex: 0,
+                isMine: false
+            },
+            {
+                id: 'p-4',
+                title: 'Kipas Angin Meja 8 Inch Pindahan Kos',
+                category: 'Kos-kosan & Perlengkapan Kamar',
+                condition: 'Ada Minus',
+                price: 55000,
+                status: 'Tersedia',
+                featured: false,
+                seller: 'Anda (Ekonomi)',
+                campus: 'Area Kos Ketintang',
+                description: 'Angin kencang 2 kecepatan. Minus lecet halus di bagian belakang.',
+                photos: [],
+                coverIndex: 0,
+                isMine: true
+            },
+            {
+                id: 'p-5',
+                title: 'Modul Praktikum Basis Data & Catatan',
+                category: 'Buku Kuliah',
+                condition: 'Layak Pakai Baik',
+                price: 30000,
+                status: 'Terjual',
+                featured: false,
+                seller: 'Anda (Ekonomi)',
+                campus: 'Fakultas Vokasi',
+                description: 'Sudah terjual via COD kampus.',
+                photos: [],
+                coverIndex: 0,
+                isMine: true
+            },
+            {
+                id: 'p-6',
+                title: 'Drawing Pen Set & Penggaris Teknik',
+                category: 'Alat Tulis',
+                condition: 'Seperti Baru',
+                price: 48000,
+                status: 'Tersedia',
+                featured: false,
+                seller: 'Raka Pratama (Teknik)',
+                campus: 'Studio Arsitektur',
+                description: 'Ukuran 0.1, 0.3, 0.5 masih lancar, penggaris segitiga bebas gores.',
+                photos: [],
+                coverIndex: 0,
+                isMine: false
+            },
+            {
+                id: 'p-7',
+                title: 'Power Bank 20.000mAh Fast Charge',
+                category: 'Charger & Aksesori Elektronik',
+                condition: 'Layak Pakai Baik',
+                price: 135000,
+                status: 'Tersedia',
+                featured: false,
+                seller: 'Dimas Aditya (Informatika)',
+                campus: 'Student Center',
+                description: 'Kapasitas sehat untuk 2–3 kali isi daya HP, kabel bawaan ada.',
+                photos: [],
+                coverIndex: 0,
+                isMine: false
+            },
+            {
+                id: 'p-8',
+                title: 'Lampu Belajar LED Jepit + Rak Serbaguna',
+                category: 'Kos-kosan & Perlengkapan Kamar',
+                condition: 'Seperti Baru',
+                price: 70000,
+                status: 'Tersedia',
+                featured: false,
+                seller: 'Nadia Kusuma (MIPA)',
+                campus: 'Asrama Mahasiswa',
+                description: '3 mode cahaya, cocok untuk lembur tugas akhir di kamar kos.',
+                photos: [],
+                coverIndex: 0,
+                isMine: false
+            }
+        ];
+
+        const DEFAULT_ORDERS = [
+            {
+                id: 'ord-1',
+                productId: 'p-5',
+                snapshot: {
+                    title: 'Modul Praktikum Basis Data & Catatan',
+                    category: 'Buku Kuliah',
+                    icon: 'fa-book-open',
+                    bgGrad: 'from-emerald-500 to-teal-600',
+                    photo: '',
+                    seller: 'Anda (Ekonomi)',
+                    price: 30000,
+                    totalPaid: 32000
+                },
+                date: '14 Des 2026',
+                reviewed: false,
+                rating: 0,
+                comment: ''
+            }
+        ];
+
+        const DEFAULT_REVIEWS = {
+            'Raka Pratama (Teknik)': [
+                { buyer: 'Farhan M.', rating: 5, comment: 'Buku sesuai deskripsi, COD tepat waktu di perpus.', date: '10 Des 2026' }
+            ],
+            'Nadia Kusuma (MIPA)': [
+                { buyer: 'Aulia R.', rating: 5, comment: 'Kalkulator mulus seperti baru, sangat membantu.', date: '12 Des 2026' }
+            ],
+            'Dimas Aditya (Informatika)': [
+                { buyer: 'Bima S.', rating: 4, comment: 'Charger normal, kabel agak kaku tapi aman.', date: '08 Des 2026' }
+            ],
+            'Anda (Ekonomi)': [
+                { buyer: 'Dewi K.', rating: 5, comment: 'Penjual ramah dan responsif.', date: '14 Des 2026' }
+            ]
+        };
+
+        // Guard integritas data agar barang Tersedia tidak hilang
+        function loadProductsSafe() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(STORAGE_PRODUCTS));
+                if (!Array.isArray(raw) || raw.length === 0) {
+                    return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+                }
+                const hasAvailable = raw.some(p => p && p.status === 'Tersedia');
+                if (!hasAvailable) {
+                    const defaultsAvailable = DEFAULT_PRODUCTS.filter(d => d.status === 'Tersedia');
+                    return [...defaultsAvailable, ...raw];
+                }
+                return raw;
+            } catch (_) {
+                return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+            }
+        }
+
+        function loadJsonSafe(key, fallback) {
+            try {
+                const raw = JSON.parse(localStorage.getItem(key));
+                return raw ?? JSON.parse(JSON.stringify(fallback));
+            } catch (_) {
+                return JSON.parse(JSON.stringify(fallback));
+            }
+        }
+
+        let products = loadProductsSafe();
+        let orders = loadJsonSafe(STORAGE_ORDERS, DEFAULT_ORDERS);
+        let reviewsBySeller = loadJsonSafe(STORAGE_REVIEWS, DEFAULT_REVIEWS);
+        let chats = loadJsonSafe(STORAGE_CHATS, {});
+        let activityLogs = loadJsonSafe(STORAGE_LOGS, []);
+
+        let currentTab = 'katalog';
+        let currentCategory = 'Semua';
+        let currentSearch = '';
+        let activeDetailProductId = null;
+        let pendingDeleteSoldMode = null;
+        let pendingDeleteSoldId = null;
+        let activeReviewOrderId = null;
+        let modalRatingValue = 5;
+
+        let sellDraftPhotos = [];
+        let sellDraftCoverIndex = 0;
+        let editDraftPhotos = [];
+        let editDraftCoverIndex = 0;
+        let detailActivePhotoIndex = 0;
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(products));
+                localStorage.setItem(STORAGE_ORDERS, JSON.stringify(orders));
+                localStorage.setItem(STORAGE_REVIEWS, JSON.stringify(reviewsBySeller));
+                localStorage.setItem(STORAGE_CHATS, JSON.stringify(chats));
+                localStorage.setItem(STORAGE_LOGS, JSON.stringify(activityLogs));
+            } catch (_) {
+                showToast('Penyimpanan lokal penuh; coba kurangi jumlah foto.', 'warning');
+            }
+        }
+
+        function getProductPhotos(p) {
+            return Array.isArray(p?.photos) ? p.photos.filter(Boolean) : [];
+        }
+
+        function getProductCover(p) {
+            const photos = getProductPhotos(p);
+            if (!photos.length) return null;
+            const idx = Math.min(Math.max(Number(p.coverIndex || 0), 0), photos.length - 1);
+            return photos[idx];
+        }
+
+        function compressImageFile(file) {
+            return new Promise((resolve, reject) => {
+                if (!file || !/^image\/(jpeg|png|webp)$/i.test(file.type)) {
+                    reject(new Error('Format harus JPG, PNG, atau WebP.'));
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('Gambar tidak valid.'));
+                    img.onload = () => {
+                        let { width, height } = img;
+                        if (width > MAX_PHOTO_DIM || height > MAX_PHOTO_DIM) {
+                            if (width >= height) {
+                                height = Math.round((height * MAX_PHOTO_DIM) / width);
+                                width = MAX_PHOTO_DIM;
+                            } else {
+                                width = Math.round((width * MAX_PHOTO_DIM) / height);
+                                height = MAX_PHOTO_DIM;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', PHOTO_QUALITY));
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function addPhotoFiles(files, mode) {
+            if (!files.length) return;
+            const list = mode === 'sell' ? sellDraftPhotos : editDraftPhotos;
+            const remaining = MAX_PHOTOS - list.length;
+            if (remaining <= 0) {
+                showToast(`Maksimal ${MAX_PHOTOS} foto per iklan.`, 'warning');
+                return;
+            }
+            const batch = files.slice(0, remaining);
+            let added = 0;
+
+            for (const file of batch) {
+                try {
+                    const compressed = await compressImageFile(file);
+                    list.push(compressed);
+                    added++;
+                } catch (err) {
+                    showToast(err.message || 'Gagal memproses foto.', 'warning');
+                }
+            }
+
+            if (added > 0) {
+                renderPhotoDraftGrid(mode);
+                showToast(`${added} foto ditambahkan & dikompresi otomatis.`, 'success');
+            }
+        }
+
+        function renderPhotoDraftGrid(mode) {
+            const isSell = mode === 'sell';
+            const photos = isSell ? sellDraftPhotos : editDraftPhotos;
+            const coverIdx = isSell ? sellDraftCoverIndex : editDraftCoverIndex;
+            const grid = document.getElementById(isSell ? 'sellPhotoPreview' : 'editPhotoPreview');
+            const counter = document.getElementById(isSell ? 'sellPhotoCount' : 'editPhotoCount');
+            if (counter) counter.textContent = `${photos.length} / ${MAX_PHOTOS} foto`;
+            if (!grid) return;
+
+            if (!photos.length) {
+                grid.innerHTML = '';
+                return;
+            }
+
+            grid.innerHTML = photos.map((src, idx) => {
+                const isCover = idx === coverIdx;
+                return `
+                    <div class="relative group rounded-xl overflow-hidden border-2 ${isCover ? 'border-amber-400' : 'border-slate-200'} aspect-square bg-slate-100">
+                        <img src="${src}" alt="Foto ${idx + 1}" class="w-full h-full object-cover">
+                        <button type="button" data-draft-action="cover" data-mode="${mode}" data-index="${idx}"
+                            class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded-md text-[10px] font-bold ${isCover ? 'bg-amber-400 text-slate-950' : 'bg-slate-900/75 text-white hover:bg-slate-900'}">
+                            ${isCover ? 'Cover' : 'Jadikan Cover'}
+                        </button>
+                        <button type="button" data-draft-action="remove" data-mode="${mode}" data-index="${idx}"
+                            class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-rose-600 text-white text-[11px] flex items-center justify-center shadow hover:bg-rose-700" title="Hapus foto">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>`;
+            }).join('');
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (!el || el.classList.contains('hidden')) return;
+            el.classList.add('hidden');
+            if (id === 'detailModal') activeDetailProductId = null;
+            if (id === 'reviewModal') activeReviewOrderId = null;
+        }
+
+        function openLightbox(src, caption = '') {
+            if (!src) return;
+            document.getElementById('lightboxImage').src = src;
+            document.getElementById('lightboxCaption').textContent = caption;
+            openModal('lightboxModal');
+        }
+
+        function formatRupiah(num) {
+            return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+        }
+
+        function getSellerRatingInfo(seller) {
+            const list = reviewsBySeller[seller] || [];
+            if (list.length === 0) return { avg: 'Baru', count: 0 };
+            const sum = list.reduce((acc, r) => acc + Number(r.rating || 0), 0);
+            return { avg: (sum / list.length).toFixed(1), count: list.length };
+        }
+
+        function addActivityLog(text) {
+            const now = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            activityLogs.unshift(`[${now}] ${text}`);
+            activityLogs = activityLogs.slice(0, 12);
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toastIcon');
+            const msg = document.getElementById('toastMessage');
+            msg.textContent = message;
+            icon.className = type === 'warning'
+                ? 'fa-solid fa-triangle-exclamation text-amber-400'
+                : type === 'info'
+                    ? 'fa-solid fa-circle-info text-sky-400'
+                    : 'fa-solid fa-circle-check text-emerald-400';
+            toast.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        function updateBadges() {
+            const myAds = products.filter(p => p.isMine);
+            const mySold = myAds.filter(p => p.status === 'Terjual');
+            const availableCount = products.filter(p => p.status === 'Tersedia').length;
+            const soldCount = products.filter(p => p.status === 'Terjual').length;
+            const totalReviews = Object.values(reviewsBySeller).reduce((acc, arr) => acc + arr.length, 0);
+
+            document.getElementById('myAdsBadge').textContent = myAds.length;
+            document.getElementById('ordersBadge').textContent = orders.length;
+            document.getElementById('soldCountBadge').textContent = mySold.length;
+            document.getElementById('statAvailable').textContent = availableCount;
+            document.getElementById('statSold').textContent = soldCount;
+            document.getElementById('statReviews').textContent = totalReviews;
+        }
+
+        function switchTab(tabName) {
+            currentTab = tabName;
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`tab-${tabName}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                const active = btn.dataset.tab === tabName;
+                btn.className = active
+                    ? 'nav-tab px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-emerald-600 text-white shadow-sm flex items-center gap-1.5'
+                    : 'nav-tab px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 hover:bg-slate-100 flex items-center gap-1.5';
+            });
+
+            if (tabName === 'katalog') renderKatalog();
+            if (tabName === 'iklan') renderMyAds();
+            if (tabName === 'riwayat') renderMyOrders();
+        }
+
+        function syncSearch(val) {
+            currentSearch = val.trim().toLowerCase();
+            const d = document.getElementById('searchInputDesktop');
+            const m = document.getElementById('searchInputMobile');
+            if (d && d.value !== val) d.value = val;
+            if (m && m.value !== val) m.value = val;
+            if (currentTab !== 'katalog') switchTab('katalog');
+            else renderKatalog();
+        }
+
+        function setCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                const active = btn.dataset.cat === cat;
+                btn.className = active
+                    ? 'cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white whitespace-nowrap transition'
+                    : 'cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition';
+            });
+            renderKatalog();
+        }
+
+        function renderKatalog() {
+            const cond = document.getElementById('filterCondition').value;
+            const status = document.getElementById('filterStatus').value;
+            const sort = document.getElementById('sortCatalog').value;
+
+            const filtered = products.filter(p => {
+                if (currentCategory !== 'Semua' && p.category !== currentCategory) return false;
+                if (cond !== 'Semua' && p.condition !== cond) return false;
+                if (status !== 'Semua' && p.status !== status) return false;
+                if (currentSearch) {
+                    const hay = `${p.title} ${p.category} ${p.seller} ${p.campus} ${p.description}`.toLowerCase();
+                    if (!hay.includes(currentSearch)) return false;
+                }
+                return true;
+            });
+
+            filtered.sort((a, b) => {
+                if (sort === 'price-asc') return a.price - b.price;
+                if (sort === 'price-desc') return b.price - a.price;
+                if (sort === 'rating-desc') {
+                    const ra = parseFloat(getSellerRatingInfo(a.seller).avg) || 0;
+                    const rb = parseFloat(getSellerRatingInfo(b.seller).avg) || 0;
+                    return rb - ra;
+                }
+                if (a.status !== b.status) return a.status === 'Tersedia' ? -1 : 1;
+                if (a.featured !== b.featured) return a.featured ? -1 : 1;
+                return 0;
+            });
+
+            const availTotal = products.filter(p => p.status === 'Tersedia').length;
+            const soldTotal = products.filter(p => p.status === 'Terjual').length;
+            document.getElementById('catalogSummary').textContent =
+                `Menampilkan ${filtered.length} barang (${availTotal} Tersedia • ${soldTotal} Terjual)`;
+
+            const grid = document.getElementById('catalogGrid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
+                        <i class="fa-solid fa-box-open text-3xl text-slate-300"></i>
+                        <p class="text-sm font-bold text-slate-700">Tidak ada barang yang cocok dengan filter.</p>
+                        <p class="text-xs text-slate-500">Coba ubah kategori, kondisi, atau kata kunci pencarian.</p>
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => {
+                const style = CATEGORY_STYLE[p.category] || { icon: 'fa-box', bgGrad: 'from-emerald-500 to-teal-600' };
+                const ratingInfo = getSellerRatingInfo(p.seller);
+                const isSold = p.status === 'Terjual';
+                const photos = getProductPhotos(p);
+                const cover = getProductCover(p);
+
+                return `
+                    <article data-open-detail="${escapeHtml(p.id)}" class="bg-white rounded-2xl border ${p.featured && !isSold ? 'border-amber-300 ring-1 ring-amber-200' : 'border-slate-200'} overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer flex flex-col">
+                        <div class="relative h-36 bg-gradient-to-br ${style.bgGrad} flex items-center justify-center text-white overflow-hidden">
+                            ${cover
+                                ? `<img src="${cover}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover">`
+                                : `<i class="fa-solid ${style.icon} text-4xl opacity-90"></i>`}
+                            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isSold ? 'bg-slate-900/80 text-slate-200' : 'bg-white/95 text-emerald-700'}">
+                                ${escapeHtml(p.status)}
+                            </span>
+                            ${photos.length > 1 ? `
+                                <span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-950/75 text-white flex items-center gap-1">
+                                    <i class="fa-solid fa-images"></i> ${photos.length} foto
+                                </span>` : ''}
+                            ${p.featured && !isSold ? `
+                                <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-400 text-slate-950 shadow flex items-center gap-1">
+                                    <i class="fa-solid fa-crown"></i> Sorotan
+                                </span>` : ''}
+                        </div>
+                        <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+                            <div class="space-y-1.5">
+                                <div class="flex items-center justify-between gap-2 text-[11px]">
+                                    <span class="font-semibold text-emerald-700 truncate">${escapeHtml(p.category)}</span>
+                                    <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-semibold shrink-0">${escapeHtml(p.condition)}</span>
+                                </div>
+                                <h3 class="text-sm font-bold text-slate-900 line-clamp-2">${escapeHtml(p.title)}</h3>
+                                <div class="text-base font-extrabold text-emerald-700">${formatRupiah(p.price)}</div>
+                            </div>
+                            <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px] text-slate-500">
+                                <span class="truncate"><i class="fa-solid fa-location-dot mr-1 text-emerald-600"></i>${escapeHtml(p.campus)}</span>
+                                <span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 font-bold border border-amber-200">
+                                    <i class="fa-solid fa-star text-amber-400"></i>
+                                    ${escapeHtml(ratingInfo.avg)} ${ratingInfo.count ? `(${ratingInfo.count})` : ''}
+                                </span>
+                            </div>
+                        </div>
+                    </article>`;
+            }).join('');
+        }
+
+        function openSellModal() {
+            sellDraftPhotos = [];
+            sellDraftCoverIndex = 0;
+            renderPhotoDraftGrid('sell');
+            openModal('sellModal');
+        }
+
+        function handleSellSubmit(e) {
+            e.preventDefault();
+            const title = document.getElementById('sellTitle').value.trim();
+            const category = document.getElementById('sellCategory').value;
+            const condition = document.getElementById('sellCondition').value;
+            const price = Number(document.getElementById('sellPrice').value);
+            const campus = document.getElementById('sellCampus').value.trim();
+            const description = document.getElementById('sellDesc').value.trim();
+            const featured = document.getElementById('sellFeatured').checked;
+
+            const newItem = {
+                id: 'p-' + Date.now(),
+                title,
+                category,
+                condition,
+                price,
+                status: 'Tersedia',
+                featured,
+                seller: 'Anda (Ekonomi)',
+                campus,
+                description,
+                photos: [...sellDraftPhotos],
+                coverIndex: sellDraftCoverIndex,
+                isMine: true
+            };
+
+            products.unshift(newItem);
+            addActivityLog(`Mempublikasikan iklan "${title}" (${newItem.photos.length} foto)${featured ? ' dengan Sorotan (Featured Listing)' : ''}.`);
+            saveData();
+            e.target.reset();
+            sellDraftPhotos = [];
+            sellDraftCoverIndex = 0;
+            renderPhotoDraftGrid('sell');
+            closeModal('sellModal');
+            updateBadges();
+            showToast('Iklan berhasil dipublikasikan dengan status Tersedia.', 'success');
+            switchTab('iklan');
+        }
+
+        function renderMyAds() {
+            const mine = products.filter(p => p.isMine);
+            const container = document.getElementById('myAdsList');
+
+            if (mine.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
+                        <p class="text-sm font-bold text-slate-700">Belum ada iklan milik Anda.</p>
+                        <button type="button" data-open-sell="1" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Pasang Iklan Sekarang</button>
+                    </div>`;
+            } else {
+                container.innerHTML = mine.map(p => {
+                    const isSold = p.status === 'Terjual';
+                    const style = CATEGORY_STYLE[p.category] || { icon: 'fa-box', bgGrad: 'from-emerald-500 to-teal-600' };
+                    const cover = getProductCover(p);
+                    const photoCount = getProductPhotos(p).length;
+
+                    return `
+                        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between gap-3">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex items-start gap-3 min-w-0">
+                                    <div class="w-16 h-16 rounded-xl bg-gradient-to-br ${style.bgGrad} text-white flex items-center justify-center overflow-hidden shrink-0">
+                                        ${cover
+                                            ? `<img src="${cover}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover">`
+                                            : `<i class="fa-solid ${style.icon} text-xl"></i>`}
+                                    </div>
+                                    <div class="min-w-0">
+                                        <div class="flex items-center gap-1.5 flex-wrap">
+                                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isSold ? 'bg-slate-200 text-slate-700' : 'bg-emerald-100 text-emerald-700'}">${escapeHtml(p.status)}</span>
+                                            ${p.featured && !isSold ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-400 text-slate-950">Sorotan</span>' : ''}
+                                            <span class="text-[11px] text-slate-500">${photoCount} foto</span>
+                                        </div>
+                                        <h3 class="text-sm font-bold text-slate-900 mt-1 truncate">${escapeHtml(p.title)}</h3>
+                                        <p class="text-sm font-extrabold text-emerald-700">${formatRupiah(p.price)}</p>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col gap-1.5 shrink-0">
+                                    <button type="button" data-open-detail="${escapeHtml(p.id)}" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50">Detail</button>
+                                    <button type="button" data-edit-ad="${escapeHtml(p.id)}" class="px-3 py-1.5 rounded-xl border border-emerald-200 bg-emerald-50/70 text-xs font-semibold text-emerald-800 hover:bg-emerald-100">Edit</button>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 pt-2.5 border-t border-slate-100">
+                                <button type="button" data-toggle-status="${escapeHtml(p.id)}" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition">
+                                    Tandai ${isSold ? 'Tersedia' : 'Terjual'}
+                                </button>
+                                ${isSold ? `
+                                    <button type="button" data-delete-sold="${escapeHtml(p.id)}" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
+                                        <i class="fa-solid fa-trash mr-1"></i> Hapus Terjual
+                                    </button>` : `
+                                    <button type="button" data-delete-ad="${escapeHtml(p.id)}" class="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 text-xs font-semibold transition">
+                                        Hapus Iklan
+                                    </button>`}
+                            </div>
+                        </div>`;
+                }).join('');
+            }
+
+            const logEl = document.getElementById('activityLogList');
+            logEl.innerHTML = activityLogs.length
+                ? activityLogs.map(l => `<div class="py-1 border-b border-slate-50 last:border-none">${escapeHtml(l)}</div>`).join('')
+                : '<div class="text-slate-400">Belum ada aktivitas tercatat.</div>';
+        }
+
+        function toggleStatus(id) {
+            const p = products.find(x => x.id === id);
+            if (!p) return;
+            p.status = p.status === 'Tersedia' ? 'Terjual' : 'Tersedia';
+            addActivityLog(`Mengubah status "${p.title}" menjadi ${p.status}.`);
+            saveData();
+            renderMyAds();
+            renderKatalog();
+            updateBadges();
+            showToast(`Status "${p.title}" diubah menjadi ${p.status}.`, 'success');
+        }
+
+        function deleteAd(id) {
+            const target = products.find(p => p.id === id);
+            if (!target) return;
+            if (target.status === 'Terjual') {
+                openDeleteSoldModal(id);
+                return;
+            }
+            products = products.filter(p => p.id !== id || p.status === 'Tersedia');
+            addActivityLog(`Menghapus iklan "${target.title}".`);
+            saveData();
+            renderMyAds();
+            renderKatalog();
+            updateBadges();
+            showToast('Iklan berhasil dihapus.', 'info');
+        }
+
+        function openBulkDeleteSoldModal() {
+            const soldMine = products.filter(p => p.isMine && p.status === 'Terjual');
+            if (soldMine.length === 0) {
+                showToast('Tidak ada barang Terjual milik Anda untuk dihapus.', 'info');
+                return;
+            }
+            pendingDeleteSoldMode = 'bulk';
+            pendingDeleteSoldId = null;
+            document.getElementById('deleteSoldModalTitle').textContent = 'Hapus Semua Barang Terjual?';
+            document.getElementById('deleteSoldModalDesc').textContent =
+                `Tindakan ini akan menghapus ${soldMine.length} iklan berstatus Terjual milik Anda dari katalog.`;
+            openModal('confirmDeleteSoldModal');
+        }
+
+        function openDeleteSoldModal(id) {
+            const item = products.find(p => p.id === id && p.status === 'Terjual');
+            if (!item) return;
+            pendingDeleteSoldMode = 'single';
+            pendingDeleteSoldId = id;
+            document.getElementById('deleteSoldModalTitle').textContent = 'Hapus Barang Terjual?';
+            document.getElementById('deleteSoldModalDesc').textContent =
+                `Iklan "${item.title}" akan dihapus dari katalog. Riwayat & ulasan pembeli tetap aman.`;
+            openModal('confirmDeleteSoldModal');
+        }
+
+        function executeDeleteSold() {
+            let deletedCount = 0;
+            if (pendingDeleteSoldMode === 'bulk') {
+                const before = products.length;
+                products = products.filter(p => !(p.isMine && p.status === 'Terjual'));
+                deletedCount = before - products.length;
+                if (deletedCount > 0) addActivityLog(`Menghapus massal ${deletedCount} barang Terjual milik Anda.`);
+            } else if (pendingDeleteSoldMode === 'single' && pendingDeleteSoldId) {
+                const target = products.find(p => p.id === pendingDeleteSoldId && p.status === 'Terjual');
+                if (target) {
+                    products = products.filter(p => p.id !== pendingDeleteSoldId || p.status === 'Tersedia');
+                    deletedCount = 1;
+                    addActivityLog(`Menghapus barang Terjual "${target.title}".`);
+                }
+            }
+            pendingDeleteSoldMode = null;
+            pendingDeleteSoldId = null;
+            closeModal('confirmDeleteSoldModal');
+            saveData();
+            renderMyAds();
+            renderKatalog();
+            updateBadges();
+            showToast(deletedCount > 0 ? `${deletedCount} barang Terjual dihapus.` : 'Tidak ada barang Terjual dihapus.', 'success');
+        }
+
+        function openEditAdModal(id) {
+            const p = products.find(x => x.id === id && x.isMine);
+            if (!p) return;
+            document.getElementById('editAdId').value = p.id;
+            document.getElementById('editAdTitle').value = p.title;
+            document.getElementById('editAdCategory').value = p.category;
+            document.getElementById('editAdCondition').value = p.condition;
+            document.getElementById('editAdPrice').value = p.price;
+            document.getElementById('editAdCampus').value = p.campus;
+            document.getElementById('editAdDesc').value = p.description;
+            document.getElementById('editAdFeatured').checked = Boolean(p.featured);
+            editDraftPhotos = [...getProductPhotos(p)];
+            editDraftCoverIndex = Math.min(Math.max(Number(p.coverIndex || 0), 0), Math.max(editDraftPhotos.length - 1, 0));
+            renderPhotoDraftGrid('edit');
+            openModal('editAdModal');
+        }
+
+        function handleEditAdSubmit(e) {
+            e.preventDefault();
+            const id = document.getElementById('editAdId').value;
+            const p = products.find(x => x.id === id && x.isMine);
+            if (!p) return;
+
+            p.title = document.getElementById('editAdTitle').value.trim();
+            p.category = document.getElementById('editAdCategory').value;
+            p.condition = document.getElementById('editAdCondition').value;
+            p.price = Number(document.getElementById('editAdPrice').value);
+            p.campus = document.getElementById('editAdCampus').value.trim();
+            p.description = document.getElementById('editAdDesc').value.trim();
+            p.featured = document.getElementById('editAdFeatured').checked;
+            p.photos = [...editDraftPhotos];
+            p.coverIndex = editDraftCoverIndex;
+
+            addActivityLog(`Memperbarui iklan & foto "${p.title}" (${p.photos.length} foto).`);
+            saveData();
+            closeModal('editAdModal');
+            renderMyAds();
+            renderKatalog();
+            showToast('Perubahan iklan & foto berhasil disimpan.', 'success');
+        }
+
+        // ==================== DETAIL, NEGOSIASI, REKBER & ULASAN ====================
+        function openDetailModal(id) {
+            const p = products.find(x => x.id === id);
+            if (!p) return;
+            activeDetailProductId = id;
+            const photos = getProductPhotos(p);
+            detailActivePhotoIndex = Math.min(Math.max(Number(p.coverIndex || 0), 0), Math.max(photos.length - 1, 0));
+            document.getElementById('detailTitle').textContent = p.title;
+
+            const style = CATEGORY_STYLE[p.category] || { icon: 'fa-box', bgGrad: 'from-emerald-500 to-teal-600' };
+            const adminFee = Math.max(2000, Math.round(p.price * 0.02));
+            const totalPaid = p.price + adminFee;
+            const ratingInfo = getSellerRatingInfo(p.seller);
+            const isSold = p.status === 'Terjual';
+            const activePhoto = photos[detailActivePhotoIndex] || null;
+
+            document.getElementById('detailSubtabInfo').innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <div class="relative h-48 rounded-2xl bg-gradient-to-br ${style.bgGrad} text-white flex flex-col items-center justify-center gap-2 overflow-hidden">
+                            ${activePhoto
+                                ? `<img id="detailMainPhoto" src="${activePhoto}" alt="${escapeHtml(p.title)}" data-lightbox-src="${activePhoto}" data-lightbox-caption="${escapeHtml(p.title)}" class="w-full h-full object-cover cursor-zoom-in">`
+                                : `<i class="fa-solid ${style.icon} text-4xl"></i>`}
+                            <span class="absolute top-2.5 left-2.5 text-xs font-bold px-3 py-1 rounded-full ${isSold ? 'bg-slate-900/80 text-slate-200' : 'bg-white/95 text-emerald-700'}">${escapeHtml(p.status)}</span>
+                            ${activePhoto ? `<button type="button" data-lightbox-src="${activePhoto}" data-lightbox-caption="${escapeHtml(p.title)}" class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-slate-950/75 text-white text-[11px] font-semibold"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>Zoom</button>` : ''}
+                        </div>
+                        ${photos.length > 1 ? `
+                            <div class="flex gap-2 overflow-x-auto pb-1">
+                                ${photos.map((src, idx) => `
+                                    <button type="button" data-detail-photo="${idx}" class="w-14 h-14 rounded-xl overflow-hidden border-2 shrink-0 ${idx === detailActivePhotoIndex ? 'border-emerald-600' : 'border-slate-200'}">
+                                        <img src="${src}" alt="Thumb ${idx + 1}" class="w-full h-full object-cover">
+                                    </button>`).join('')}
+                            </div>` : ''}
+                    </div>
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-emerald-700">${escapeHtml(p.category)}</span>
+                            <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">${escapeHtml(p.condition)}</span>
+                        </div>
+                        <div class="text-2xl font-extrabold text-emerald-700">${formatRupiah(p.price)}</div>
+                        <div class="text-xs text-slate-600 space-y-1">
+                            <div><i class="fa-solid fa-user-graduate mr-1.5 text-emerald-600"></i><strong>${escapeHtml(p.seller)}</strong></div>
+                            <div><i class="fa-solid fa-location-dot mr-1.5 text-emerald-600"></i>${escapeHtml(p.campus)}</div>
+                            <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 font-bold border border-amber-200">
+                                <i class="fa-solid fa-star text-amber-400"></i> Rating Penjual: ${escapeHtml(ratingInfo.avg)} (${ratingInfo.count} ulasan pembeli)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3.5 rounded-xl border border-slate-200">${escapeHtml(p.description)}</p>
+                <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 space-y-2 text-xs">
+                    <div class="font-bold text-emerald-950 flex items-center gap-1.5">
+                        <i class="fa-solid fa-lock text-emerald-600"></i> Ringkasan Transaksi Rekber &amp; Biaya Layanan Transparan
+                    </div>
+                    <div class="flex justify-between text-slate-700"><span>Harga Barang</span><span>${formatRupiah(p.price)}</span></div>
+                    <div class="flex justify-between text-slate-700"><span>Biaya Layanan / Admin (2%)</span><span>${formatRupiah(adminFee)}</span></div>
+                    <div class="flex justify-between font-extrabold text-slate-900 pt-1.5 border-t border-emerald-200"><span>Total Bayar</span><span>${formatRupiah(totalPaid)}</span></div>
+                    <button type="button" id="checkoutBtn" ${isSold ? 'disabled' : ''} class="w-full mt-2 py-2.5 rounded-xl font-bold text-xs transition ${isSold ? 'bg-slate-300 text-slate-600 cursor-not-allowed' : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'}">
+                        ${isSold ? 'Barang Sudah Terjual' : 'Beli Sekarang (Rekber Aman)'}
+                    </button>
+                </div>`;
+
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            if (checkoutBtn && !isSold) {
+                checkoutBtn.addEventListener('click', () => checkoutProduct(p.id));
+            }
+
+            renderChatMessages(id);
+            renderSellerReviewsTab(p.seller);
+            switchDetailTab('info');
+            openModal('detailModal');
+        }
+
+        function switchDetailTab(sub) {
+            document.getElementById('detailSubtabInfo').classList.toggle('hidden', sub !== 'info');
+            document.getElementById('detailSubtabChat').classList.toggle('hidden', sub !== 'chat');
+            document.getElementById('detailSubtabReviews').classList.toggle('hidden', sub !== 'reviews');
+
+            const activeCls = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white';
+            const idleCls = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+            document.getElementById('subtabInfoBtn').className = sub === 'info' ? activeCls : idleCls;
+            document.getElementById('subtabChatBtn').className = sub === 'chat' ? activeCls : idleCls;
+            document.getElementById('subtabReviewsBtn').className = sub === 'reviews' ? activeCls : idleCls;
+        }
+
+        function renderChatMessages(productId) {
+            const list = chats[productId] || [];
+            const box = document.getElementById('chatMessages');
+            box.innerHTML = list.length
+                ? list.map(m => `
+                    <div class="p-2.5 rounded-xl ${m.sender === 'buyer' ? 'bg-emerald-600 text-white ml-8' : 'bg-white border border-slate-200 text-slate-800 mr-8'}">
+                        <div class="text-[10px] opacity-75 mb-0.5">${m.sender === 'buyer' ? 'Anda (Pembeli)' : 'Penjual'} • ${escapeHtml(m.time)}</div>
+                        <div>${escapeHtml(m.text)}</div>
+                    </div>`).join('')
+                : '<div class="text-center text-slate-400 py-10">Mulai negosiasi harga atau tentukan titik COD di kampus.</div>';
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function appendChatMessage(text) {
+            if (!activeDetailProductId || !text) return;
+            const time = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            chats[activeDetailProductId] = chats[activeDetailProductId] || [];
+            chats[activeDetailProductId].push({ sender: 'buyer', text, time });
+            chats[activeDetailProductId].push({
+                sender: 'seller',
+                text: 'Siap kak, bisa COD di area kampus sesuai kesepakatan ya.',
+                time
+            });
+            saveData();
+            renderChatMessages(activeDetailProductId);
+        }
+
+        function renderSellerReviewsTab(seller) {
+            const list = reviewsBySeller[seller] || [];
+            const box = document.getElementById('detailSubtabReviews');
+            if (list.length === 0) {
+                box.innerHTML = '<div class="text-xs text-slate-500 bg-slate-50 p-4 rounded-xl border border-slate-200">Belum ada ulasan pembeli untuk penjual ini.</div>';
+                return;
+            }
+            box.innerHTML = list.map(r => `
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-1">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="font-bold text-slate-800">${escapeHtml(r.buyer)}</span>
+                        <span class="text-amber-500 font-bold">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
+                    </div>
+                    <p class="text-xs text-slate-600">${escapeHtml(r.comment)}</p>
+                    <div class="text-[10px] text-slate-400">${escapeHtml(r.date)}</div>
+                </div>`).join('');
+        }
+
+        function checkoutProduct(productId) {
+            const p = products.find(x => x.id === productId);
+            if (!p || p.status === 'Terjual') return;
+            const style = CATEGORY_STYLE[p.category] || { icon: 'fa-box', bgGrad: 'from-emerald-500 to-teal-600' };
+            const adminFee = Math.max(2000, Math.round(p.price * 0.02));
+            const totalPaid = p.price + adminFee;
+            const coverPhoto = getProductCover(p);
+
+            p.status = 'Terjual';
+            orders.unshift({
+                id: 'ord-' + Date.now(),
+                productId: p.id,
+                snapshot: {
+                    title: p.title,
+                    category: p.category,
+                    icon: style.icon,
+                    bgGrad: style.bgGrad,
+                    photo: coverPhoto || '',
+                    seller: p.seller,
+                    price: p.price,
+                    totalPaid
+                },
+                date: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }),
+                reviewed: false,
+                rating: 0,
+                comment: ''
+            });
+
+            addActivityLog(`Transaksi selesai untuk "${p.title}" (status otomatis Terjual).`);
+            saveData();
+            closeModal('detailModal');
+            renderKatalog();
+            renderMyAds();
+            updateBadges();
+            showToast('Pembelian berhasil! Silakan beri rating & ulasan di Riwayat Belanja.', 'success');
+        }
+
+        // ==================== RIWAYAT BELANJA & ULASAN PEMBELI ====================
+        function renderMyOrders() {
+            const box = document.getElementById('ordersList');
+            if (orders.length === 0) {
+                box.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-500">Belum ada riwayat belanja.</div>';
+                return;
+            }
+
+            box.innerHTML = orders.map(o => {
+                const snap = o.snapshot || {};
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br ${snap.bgGrad || 'from-emerald-500 to-teal-600'} text-white flex items-center justify-center overflow-hidden shrink-0">
+                                ${snap.photo
+                                    ? `<img src="${snap.photo}" alt="${escapeHtml(snap.title || 'Barang')}" class="w-full h-full object-cover">`
+                                    : `<i class="fa-solid ${snap.icon || 'fa-box'} text-lg"></i>`}
+                            </div>
+                            <div class="space-y-1">
+                                <div class="text-sm font-bold text-slate-900">${escapeHtml(snap.title || 'Barang')}</div>
+                                <div class="text-xs text-slate-500">Penjual: <strong>${escapeHtml(snap.seller || '-')}</strong> • ${escapeHtml(snap.category || '')} • ${escapeHtml(o.date)}</div>
+                                <div class="text-xs font-extrabold text-emerald-700">Total Bayar: ${formatRupiah(snap.totalPaid || snap.price)}</div>
+                                ${o.reviewed ? `
+                                    <div class="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 mt-1">
+                                        <span class="font-bold">${'★'.repeat(o.rating)}${'☆'.repeat(5 - o.rating)}</span> — "${escapeHtml(o.comment)}"
+                                    </div>` : ''}
+                            </div>
+                        </div>
+                        <div class="shrink-0">
+                            ${o.reviewed
+                                ? '<span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-bold inline-flex items-center gap-1"><i class="fa-solid fa-check"></i> Diulas</span>'
+                                : `<button type="button" data-review-order="${escapeHtml(o.id)}" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold shadow-sm transition">
+                                    <i class="fa-solid fa-star mr-1"></i> Beri Rating &amp; Ulasan
+                                </button>`}
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        function openReviewModal(orderId) {
+            const ord = orders.find(o => o.id === orderId);
+            if (!ord) return;
+            activeReviewOrderId = orderId;
+            modalRatingValue = 5;
+            document.getElementById('reviewItemName').textContent = `Barang: ${ord.snapshot.title} — Penjual: ${ord.snapshot.seller}`;
+            document.getElementById('reviewComment').value = '';
+            setModalRating(5);
+            openModal('reviewModal');
+        }
+
+        function setModalRating(star) {
+            modalRatingValue = star;
+            document.querySelectorAll('#modalStarSelector [data-star]').forEach(btn => {
+                const n = Number(btn.dataset.star);
+                const icon = btn.querySelector('i');
+                if (icon) {
+                    icon.className = n <= star ? 'fa-solid fa-star text-amber-400' : 'fa-regular fa-star text-slate-300';
+                }
+            });
+        }
+
+        function submitOrderReview() {
+            const ord = orders.find(o => o.id === activeReviewOrderId);
+            if (!ord) return;
+            const comment = document.getElementById('reviewComment').value.trim() || 'Transaksi lancar dan sesuai deskripsi.';
+            ord.reviewed = true;
+            ord.rating = modalRatingValue;
+            ord.comment = comment;
+
+            const seller = ord.snapshot.seller || 'Penjual Mahasiswa';
+            reviewsBySeller[seller] = reviewsBySeller[seller] || [];
+            reviewsBySeller[seller].unshift({
+                buyer: 'Anda (Pembeli)',
+                rating: modalRatingValue,
+                comment,
+                date: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })
+            });
+
+            addActivityLog(`Memberikan rating ${modalRatingValue}★ untuk ${seller}.`);
+            saveData();
+            closeModal('reviewModal');
+            renderMyOrders();
+            renderKatalog();
+            updateBadges();
+            showToast('Rating & ulasan pembeli berhasil disimpan!', 'success');
+        }
+
+        function resetDemoData() {
+            localStorage.removeItem(STORAGE_PRODUCTS);
+            localStorage.removeItem(STORAGE_ORDERS);
+            localStorage.removeItem(STORAGE_REVIEWS);
+            localStorage.removeItem(STORAGE_CHATS);
+            localStorage.removeItem(STORAGE_LOGS);
+            products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+            orders = JSON.parse(JSON.stringify(DEFAULT_ORDERS));
+            reviewsBySeller = JSON.parse(JSON.stringify(DEFAULT_REVIEWS));
+            chats = {};
+            activityLogs = [];
+            saveData();
+            renderKatalog();
+            renderMyAds();
+            renderMyOrders();
+            updateBadges();
+            showToast('Data demo & 7 barang Tersedia berhasil dipulihkan.', 'warning');
+        }
+
+        function bindEvents() {
+            // Navigasi tab
+            document.querySelectorAll('.nav-tab, [data-action="switch-tab"]').forEach(btn => {
+                btn.addEventListener('click', () => switchTab(btn.dataset.tab || 'katalog'));
+            });
+
+            // Pencarian
+            document.getElementById('searchInputDesktop').addEventListener('input', e => syncSearch(e.target.value));
+            document.getElementById('searchInputMobile').addEventListener('input', e => syncSearch(e.target.value));
+
+            // Filter kategori & dropdown
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => setCategory(btn.dataset.cat));
+            });
+            document.getElementById('filterCondition').addEventListener('change', renderKatalog);
+            document.getElementById('filterStatus').addEventListener('change', renderKatalog);
+            document.getElementById('sortCatalog').addEventListener('change', renderKatalog);
+
+            // Tombol buka modal Jual Barang
+            document.getElementById('openSellModalBtn').addEventListener('click', openSellModal);
+            document.getElementById('openSellModalBtnAlt').addEventListener('click', openSellModal);
+
+            // Tombol Hapus Terjual massal & Reset Demo
+            document.getElementById('bulkDeleteSoldBtn').addEventListener('click', openBulkDeleteSoldModal);
+            document.getElementById('confirmDeleteSoldBtn').addEventListener('click', executeDeleteSold);
+            document.getElementById('resetDemoBtn').addEventListener('click', resetDemoData);
+
+            // Form Jual & Edit
+            document.getElementById('sellForm').addEventListener('submit', handleSellSubmit);
+            document.getElementById('editAdForm').addEventListener('submit', handleEditAdSubmit);
+
+            // Upload foto (drag/drop & file input)
+            ['sell', 'edit'].forEach(mode => {
+                const zone = document.getElementById(`${mode}DropZone`);
+                const input = document.getElementById(`${mode}PhotoInput`);
+                zone.addEventListener('click', () => input.click());
+                zone.addEventListener('dragover', e => {
+                    e.preventDefault();
+                    zone.classList.add('border-emerald-500', 'bg-emerald-50/70');
+                });
+                zone.addEventListener('dragleave', e => {
+                    e.preventDefault();
+                    zone.classList.remove('border-emerald-500', 'bg-emerald-50/70');
+                });
+                zone.addEventListener('drop', async e => {
+                    e.preventDefault();
+                    zone.classList.remove('border-emerald-500', 'bg-emerald-50/70');
+                    await addPhotoFiles(Array.from(e.dataTransfer?.files || []), mode);
+                });
+                input.addEventListener('change', async e => {
+                    await addPhotoFiles(Array.from(e.target?.files || []), mode);
+                    e.target.value = '';
+                });
+            });
+
+            // Delegasi klik draft foto (cover / hapus)
+            document.addEventListener('click', e => {
+                const draftBtn = e.target.closest('[data-draft-action]');
+                if (draftBtn) {
+                    const mode = draftBtn.dataset.mode;
+                    const idx = Number(draftBtn.dataset.index);
+                    if (draftBtn.dataset.draftAction === 'cover') {
+                        if (mode === 'sell') sellDraftCoverIndex = idx;
+                        else editDraftCoverIndex = idx;
+                    } else if (draftBtn.dataset.draftAction === 'remove') {
+                        if (mode === 'sell') {
+                            sellDraftPhotos.splice(idx, 1);
+                            if (sellDraftCoverIndex >= sellDraftPhotos.length) sellDraftCoverIndex = 0;
+                        } else {
+                            editDraftPhotos.splice(idx, 1);
+                            if (editDraftCoverIndex >= editDraftPhotos.length) editDraftCoverIndex = 0;
+                        }
+                    }
+                    renderPhotoDraftGrid(mode);
+                    return;
+                }
+
+                // Tutup modal via tombol [data-close-modal]
+                const closeBtn = e.target.closest('[data-close-modal]');
+                if (closeBtn) {
+                    closeModal(closeBtn.dataset.closeModal);
+                    return;
+                }
+
+                // Lightbox
+                const lbEl = e.target.closest('[data-lightbox-src]');
+                if (lbEl) {
+                    openLightbox(lbEl.dataset.lightboxSrc, lbEl.dataset.lightboxCaption || '');
+                    return;
+                }
+
+                // Thumbnail foto detail
+                const thumbBtn = e.target.closest('[data-detail-photo]');
+                if (thumbBtn && activeDetailProductId) {
+                    detailActivePhotoIndex = Number(thumbBtn.dataset.detailPhoto);
+                    openDetailModal(activeDetailProductId);
+                    return;
+                }
+
+                // Buka modal Jual dari empty state
+                if (e.target.closest('[data-open-sell]')) {
+                    openSellModal();
+                    return;
+                }
+
+                // Aksi kartu & Kelola Iklan Saya
+                const detailCard = e.target.closest('[data-open-detail]');
+                if (detailCard) {
+                    openDetailModal(detailCard.dataset.openDetail);
+                    return;
+                }
+                const editBtn = e.target.closest('[data-edit-ad]');
+                if (editBtn) {
+                    openEditAdModal(editBtn.dataset.editAd);
+                    return;
+                }
+                const toggleBtn = e.target.closest('[data-toggle-status]');
+                if (toggleBtn) {
+                    toggleStatus(toggleBtn.dataset.toggleStatus);
+                    return;
+                }
+                const delSoldBtn = e.target.closest('[data-delete-sold]');
+                if (delSoldBtn) {
+                    openDeleteSoldModal(delSoldBtn.dataset.deleteSold);
+                    return;
+                }
+                const delAdBtn = e.target.closest('[data-delete-ad]');
+                if (delAdBtn) {
+                    deleteAd(delAdBtn.dataset.deleteAd);
+                    return;
+                }
+                const reviewBtn = e.target.closest('[data-review-order]');
+                if (reviewBtn) {
+                    openReviewModal(reviewBtn.dataset.reviewOrder);
+                    return;
+                }
+
+                // Backdrop click hanya jika modal sedang terbuka
+                ['lightboxModal', 'editAdModal', 'detailModal', 'reviewModal', 'confirmDeleteSoldModal', 'sellModal'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el && !el.classList.contains('hidden') && e.target === el) {
+                        closeModal(id);
+                    }
+                });
+            });
+
+            // Sub-tab Detail Modal
+            document.getElementById('subtabInfoBtn').addEventListener('click', () => switchDetailTab('info'));
+            document.getElementById('subtabChatBtn').addEventListener('click', () => switchDetailTab('chat'));
+            document.getElementById('subtabReviewsBtn').addEventListener('click', () => switchDetailTab('reviews'));
+
+            // Quick offer / COD chat
+            document.querySelectorAll('[data-quick-offer]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const p = products.find(x => x.id === activeDetailProductId);
+                    if (!p) return;
+                    const ratio = Number(btn.dataset.quickOffer);
+                    const offerPrice = Math.round((p.price * ratio) / 1000) * 1000;
+                    appendChatMessage(`Permisi kak, boleh nego di ${formatRupiah(offerPrice)}?`);
+                });
+            });
+            document.querySelector('[data-quick-cod]').addEventListener('click', () => {
+                appendChatMessage('Bisa COD di area kampus sore ini kak?');
+            });
+
+            // Form chat
+            document.getElementById('chatForm').addEventListener('submit', e => {
+                e.preventDefault();
+                const input = document.getElementById('chatInput');
+                const text = input.value.trim();
+                if (!text) return;
+                input.value = '';
+                appendChatMessage(text);
+            });
+
+            // Rating stars & submit ulasan
+            document.querySelectorAll('#modalStarSelector [data-star]').forEach(btn => {
+                btn.addEventListener('click', () => setModalRating(Number(btn.dataset.star)));
+            });
+            document.getElementById('submitReviewBtn').addEventListener('click', submitOrderReview);
+
+            // Tutup modal dengan Escape hanya jika terbuka
+            window.addEventListener('keydown', e => {
+                if (e.key === 'Escape') {
+                    ['lightboxModal', 'editAdModal', 'detailModal', 'reviewModal', 'confirmDeleteSoldModal', 'sellModal'].forEach(closeModal);
+                }
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            bindEvents();
+            updateBadges();
+            renderKatalog();
+        });
+    </script>
+</body>
+</html>
+```
